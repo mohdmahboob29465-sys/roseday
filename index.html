@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: #000;
+  color:white;
+  text-align:center;
+}
+
+#lock{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+input{
+  padding:12px;
+  font-size:18px;
+  border:none;
+  border-radius:5px;
+}
+
+button{
+  margin-top:10px;
+  padding:12px 20px;
+  font-size:18px;
+  border:none;
+  border-radius:5px;
+  background:red;
+  color:white;
+  cursor:pointer;
+}
+
+#main{
+  display:none;
+}
+
+img{
+  width:90%;
+  max-width:400px;
+  margin:15px auto;
+  border-radius:15px;
+  box-shadow:0 0 20px red;
+}
+
+h1{
+  color:#ff4d6d;
+}
+
+.heart{
+  position:fixed;
+  bottom:0;
+  color:red;
+  animation:fly 6s linear infinite;
+}
+
+@keyframes fly{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="lock">
+  <h1>🔒 Enter Password</h1>
+  <input type="password" id="pass" placeholder="Password">
+  <button onclick="unlock()">Unlock 💖</button>
+</div>
+
+<div id="main">
+  <h1>Happy Rose Day Meri Jaan 🌹❤️</h1>
+  <p>Tum meri zindagi ka sabse khoobsurat hissa ho 💕</p>
+
+  <img src="img1.jpg">
+  <img src="img2.jpg">
+  <img src="img3.jpg">
+  <img src="img4.jpg">
+
+  <audio id="song" src="music.mp3" loop></audio>
+</div>
+
+<script>
+function unlock(){
+  if(document.getElementById("pass").value === "shaheenkaif"){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("main").style.display="block";
+    document.getElementById("song").play();
+    hearts();
+  } else {
+    alert("Wrong Password 😢");
+  }
+}
+
+function hearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.fontSize=(20+Math.random()*30)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+    </html>
